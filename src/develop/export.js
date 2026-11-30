@@ -5,6 +5,7 @@
 // and encoded.
 import { bridge } from '../bridge.js';
 import { Geometry, Renderer, ap, mat, mm, parseFrame, sourceMap } from './renderer.js';
+import { ensureEngine } from './gpu/engine.js';
 import { SNAPSHOT, opBounds, sourceRegions, visibleLayers } from './retouch.js';
 import { filterReach } from './filters.js';
 
@@ -69,6 +70,7 @@ export function exportSize(frame, longEdge) {
  */
 export async function exportPhoto(photo, info, s, opts) {
   const dev = bridge.develop;
+  if (!opts.renderer) await ensureEngine();
   const r = opts.renderer || new Renderer(new OffscreenCanvas(16, 16));
   const job = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
   let begun = false;

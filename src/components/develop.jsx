@@ -30,7 +30,7 @@ import { asShotTempTint, inv3 } from '../develop/color.js';
 import { adobeRendering } from '../develop/adobe.js';
 import { Geometry, Renderer, ap, cameraTransform, tempTintFor, constrainedCrop, fitScale, lookFor, mat, mm, outToFrame, parseFrame, sourceMap } from '../develop/renderer.js';
 import { lightGraphics } from '../develop/graphics.js';
-import { engineKind, watchResets } from '../develop/gpu/engine.js';
+import { engineKind, ensureEngine, watchResets } from '../develop/gpu/engine.js';
 import { ExportModal } from './export.jsx';
 import { LookPicker } from './looks.jsx';
 import { loadLook, lookPending } from '../develop/looks.js';
@@ -885,9 +885,15 @@ function DevelopStage({ photo, meta, info, s, editS, cropMode, cropOverlay, clip
     return () => ro.disconnect();
   }, []);
 
+  // The graphics card's device is made with the first photo (and again after an idle release).
   useEffect(() => {
+    let dead = false, undo = null;
+    ensureEngine().finally(() => { if (!dead) undo = mountStage(); });
+    return () => { dead = true; undo?.(); };
+  }, [glTry]);
+  const mountStage = () => {
     let st;
-    try { st = stageRenderer(); } catch (err) { setError(String(err.message || err)); return; }
+    try { st = stageRenderer(); } catch (err) { setError(String(err.message || err)); return null; }
     hostRef.current.appendChild(st.canvas);
     canvasRef.current = st.canvas;
     rendererRef.current = st.renderer;
@@ -917,7 +923,7 @@ function DevelopStage({ photo, meta, info, s, editS, cropMode, cropOverlay, clip
       st.canvas.remove();
       rendererRef.current = null;
     };
-  }, [glTry]);
+  };
 
   // How much AI Denoise to show; slider moves are let settle before the photo is fetched again.
   const dnWant = info?.denoised ? (s?.aiDenoise || 0) : 0;
@@ -933,7 +939,8 @@ function DevelopStage({ photo, meta, info, s, editS, cropMode, cropOverlay, clip
   useEffect(() => {
     if (!info || dn === null) return;
     let live = true;
-    fetchFrame(app.develop.imageUrl(photo, fitEdge(), false, dn)).then((frame) => {
+    // The stage's renderer is made once the graphics device is (ensureEngine, above).
+    Promise.all([fetchFrame(app.develop.imageUrl(photo, fitEdge(), false, dn)), ensureEngine()]).then(([frame]) => {
       if (!live || !rendererRef.current) return;
       rendererRef.current.setSource(frame);
       grid.current = sampleGrid(frame);
