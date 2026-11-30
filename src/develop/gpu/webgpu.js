@@ -4,6 +4,7 @@
 // in the same order as WebGL's, so passes read each other exactly as before.
 // Only the screen is flipped, as WebGL's canvas is.
 import { WGSL } from './wgsl.gen.js';
+import { engineUse } from './engine.js';
 
 const GU = typeof GPUBufferUsage !== 'undefined' ? GPUBufferUsage : {};
 const TU = typeof GPUTextureUsage !== 'undefined' ? GPUTextureUsage : {};
@@ -198,7 +199,10 @@ export class GPUDev {
     this.gentle = gentle;
     this.maxTex = device.limits.maxTextureDimension2D;
     this.isLost = false;
-    device.lost.then(() => { this.isLost = true; });
+    // Counted while it can draw, so the engine knows when its device is free to go.
+    this.counted = true;
+    engineUse(1);
+    device.lost.then(() => { this.isLost = true; this.uncount(); });
     this.arena = device.createBuffer({ size: ARENA, usage: GU.UNIFORM | GU.COPY_DST });
     this.cpu = new ArrayBuffer(ARENA);
     this.cpuF = new Float32Array(this.cpu);
@@ -569,9 +573,11 @@ export class GPUDev {
   }
 
   dispose() {
+    if (this.disposed) return;
     if (this.presentQueued) this.present();
     this.submit();
     this.disposed = true;
+    this.uncount();
     this.free(this.blank);
     if (this.screen) this.free(this.screen);
     this.arena.destroy();
@@ -579,4 +585,6 @@ export class GPUDev {
   }
 
   release() { try { this.ctx?.unconfigure(); } catch {} }
+
+  uncount() { if (this.counted) { this.counted = false; engineUse(-1); } }
 }

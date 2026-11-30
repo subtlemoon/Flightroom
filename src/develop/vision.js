@@ -108,7 +108,24 @@ export const DESCRIBE = 'Describe this photo in two sentences: what and where it
  * VISION_EDGE on the long edge), as a short description.
  */
 export async function lookAt(pic, { onProgress, onLook } = {}) {
-  const vlm = await loadVision(onProgress);
-  onLook?.();
-  return ask(vlm, toImage(pic), DESCRIBE, 80);
+  busy++;
+  clearTimeout(idle);
+  try {
+    const vlm = await loadVision(onProgress);
+    onLook?.();
+    return await ask(vlm, toImage(pic), DESCRIBE, 80);
+  } finally {
+    if (--busy === 0) idle = setTimeout(unloadVision, VISION_IDLE_MS);
+  }
+}
+
+// The model holds several hundred MB on the graphics card: it goes a while
+// after its last look and loads again (a few seconds) for the next grade.
+const VISION_IDLE_MS = 3 * 60e3;
+let busy = 0, idle = 0;
+function unloadVision() {
+  if (busy || !loading) return;
+  const was = loading;
+  loading = null;
+  was.then(({ model }) => model.dispose?.()).catch(() => {});
 }

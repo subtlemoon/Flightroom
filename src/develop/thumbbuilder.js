@@ -2,6 +2,7 @@
 // shows them). Separate so Culling's bundle doesn't take in the renderer.
 import { bridge } from '../bridge.js';
 import { Geometry, Renderer, parseFrame } from './renderer.js';
+import { ensureEngine } from './gpu/engine.js';
 import { fromXmp } from './params.js';
 import { asShotTempTint } from './color.js';
 import { session } from './session.js';
@@ -30,6 +31,8 @@ export function thumbBuilder({ busy }) {
       if (got.error) throw new Error(got.error);
       const { info } = got;
       const s = session.settings.get(p.id) || fromXmp(info.settings, info.curves, asShotTempTint(info), info.own, info.look);
+      if (!r) await ensureEngine();
+      if (dead) return;
       r ||= new Renderer(new OffscreenCanvas(16, 16));
       r.setSource(parseFrame(got.frame));
       const geo = new Geometry(info.width, info.height, info.orientation, info.lens);

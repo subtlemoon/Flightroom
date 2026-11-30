@@ -6,6 +6,7 @@ import { photoRating } from './cull.jsx';
 import { fromXmp } from '../develop/params.js';
 import { asShotTempTint } from '../develop/color.js';
 import { Geometry, Renderer } from '../develop/renderer.js';
+import { ensureEngine } from '../develop/gpu/engine.js';
 import { exportPhoto, exportSize } from '../develop/export.js';
 import { session } from '../develop/session.js';
 import { setExported } from '../develop/exported.js';
@@ -49,6 +50,7 @@ export function ExportModal({ photo, photos, shown = photos, picked = null, meta
     const failed = [];
     // One renderer for the whole batch: its shaders are built once.
     let renderer = null;
+    await ensureEngine();
     try { renderer = new Renderer(new OffscreenCanvas(16, 16)); } catch {}
     for (let i = 0; i < list.length && !cancel.current; i++) {
       const p = list[i];
