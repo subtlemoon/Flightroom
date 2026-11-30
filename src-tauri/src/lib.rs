@@ -2,17 +2,17 @@
 // sidecar files, app updates, and moving data over from GearCheck. The window
 // (React, in src/) talks to it through commands and the gcimg:// protocol.
 
-pub mod adobe;
+pub use flightroom_core::adobe;
 pub mod ai;
 pub mod catalog;
 pub mod develop;
 pub mod display;
 pub mod formats;
-pub mod icc;
+pub use flightroom_core::icc;
 pub mod psd;
 pub mod psdwrite;
 pub mod retouchdocs;
-pub mod lens;
+pub use flightroom_core::lens;
 pub mod looks;
 pub mod migrate;
 pub mod photolib;

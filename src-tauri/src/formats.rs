@@ -243,14 +243,7 @@ pub fn orient(p: Picture, rot: u8, mirror: Option<u8>) -> Picture {
 }
 
 /// A size scaled down so its long side is at most `edge`.
-pub fn shrunk_size(w: usize, h: usize, edge: usize) -> (usize, usize) {
-    let long = w.max(h);
-    if long <= edge {
-        return (w, h);
-    }
-    let s = edge as f64 / long as f64;
-    (((w as f64 * s).round() as usize).max(1), ((h as f64 * s).round() as usize).max(1))
-}
+pub use flightroom_core::raw::shrunk_size;
 
 /// The picture averaged down so its long side is at most `edge` pixels.
 pub fn shrink(p: &Picture, edge: usize) -> Picture {
