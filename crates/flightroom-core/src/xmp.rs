@@ -236,6 +236,39 @@ pub fn empty() -> String {
     "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Flightroom\">\n <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n  <rdf:Description rdf:about=\"\"/>\n </rdf:RDF>\n</x:xmpmeta>\n".to_string()
 }
 
+/// Develop settings in a sidecar.
+#[derive(serde::Serialize, Default, Debug)]
+pub struct Saved {
+    /// crs: names without the prefix.
+    settings: HashMap<String, String>,
+    /// Point curves: ToneCurvePV2012 and its Red, Green and Blue versions.
+    curves: HashMap<String, Vec<String>>,
+    /// Flightroom's own values (fr: names), such as its masks.
+    own: HashMap<String, String>,
+    /// The name of Lightroom's look (crs:Look), such as "Adobe Color".
+    look: Option<String>,
+}
+
+/// The develop settings in a sidecar's text.
+pub fn saved(text: Option<&str>) -> Saved {
+    // The look keeps its own settings (a CameraProfile and a curve among them):
+    // read without it, so they aren't taken for the photo's.
+    let (text, look) = crate::adobe::split_look(text.unwrap_or(""));
+    let doc = Doc::new(&text);
+    Saved {
+        settings: doc.all("crs"),
+        curves: ["", "Red", "Green", "Blue"]
+            .iter()
+            .filter_map(|c| {
+                let name = format!("ToneCurvePV2012{c}");
+                doc.get_seq("crs", &name).map(|v| (name, v))
+            })
+            .collect(),
+        own: doc.all("fr"),
+        look: look.as_deref().and_then(crate::adobe::look_name),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     /// all() as it was: every name looked up from the top of the text.
@@ -344,18 +377,6 @@ mod tests {
         assert!(d.text.contains("xmp:Rating=\"2\""));
         assert_eq!(d.get_seq("crs", "ToneCurvePV2012").unwrap().len(), 3);
         assert_eq!(d.text.matches("ToneCurvePV2012>").count(), 2);
-    }
-
-    #[test]
-    fn adds_crs_to_a_rating_only_sidecar() {
-        let mut d = Doc::new(&crate::photolib::new_xmp(3));
-        d.set_attr("crs", "Exposure2012", "+0.50", CRS_NS);
-        d.set_seq("crs", "ToneCurvePV2012", &["0, 0".into(), "255, 255".into()], CRS_NS);
-        assert!(d.text.contains("xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\""));
-        assert_eq!(crate::photolib::read_rating(&d.text), Some(3));
-        assert_eq!(d.get("crs", "Exposure2012").as_deref(), Some("+0.50"));
-        assert!(d.text.contains("</rdf:Description>"));
-        assert_eq!(d.get_seq("crs", "ToneCurvePV2012").unwrap().len(), 2);
     }
 
     #[test]

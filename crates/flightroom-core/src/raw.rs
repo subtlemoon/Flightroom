@@ -455,3 +455,35 @@ pub fn shrunk_size(w: usize, h: usize, edge: usize) -> (usize, usize) {
     (((w as f64 * s).round() as usize).max(1), ((h as f64 * s).round() as usize).max(1))
 }
 
+
+/// The Exif orientation (1-8) of a TIFF-based RAW file (NEF, CR2, ARW, DNG...),
+/// from its first IFD; 1 when the file doesn't say.
+pub fn orientation(path: &Path) -> u32 {
+    use std::io::Read;
+    let mut head = vec![0u8; 1 << 16];
+    let n = std::fs::File::open(path).and_then(|mut f| f.read(&mut head)).unwrap_or(0);
+    head.truncate(n);
+    tiff_orientation(&head).unwrap_or(1)
+}
+
+fn tiff_orientation(b: &[u8]) -> Option<u32> {
+    let le = match b.get(..2)? {
+        b"II" => true,
+        b"MM" => false,
+        _ => return None,
+    };
+    let u16_at = |o: usize| -> Option<u32> {
+        let s = b.get(o..o + 2)?;
+        Some(if le { u16::from_le_bytes([s[0], s[1]]) } else { u16::from_be_bytes([s[0], s[1]]) } as u32)
+    };
+    let u32_at = |o: usize| -> Option<u32> {
+        let s = b.get(o..o + 4)?;
+        Some(if le { u32::from_le_bytes([s[0], s[1], s[2], s[3]]) } else { u32::from_be_bytes([s[0], s[1], s[2], s[3]]) })
+    };
+    let ifd = u32_at(4)? as usize;
+    let n = u16_at(ifd)? as usize;
+    (0..n).find_map(|i| {
+        let e = ifd + 2 + i * 12;
+        (u16_at(e)? == 0x112).then(|| u16_at(e + 8)).flatten()
+    }).filter(|v| (1..=8).contains(v))
+}

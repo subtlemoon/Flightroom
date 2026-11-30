@@ -29,6 +29,7 @@ use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, Manager};
 
 pub use flightroom_core::raw::{frame, put_half, weights, Raw};
+pub use flightroom_core::xmp::{saved, Saved};
 #[cfg(test)]
 use flightroom_core::raw::{dn_at, dn_block, mirror, mix};
 
@@ -460,19 +461,6 @@ pub async fn develop_peek(app: AppHandle, id: String, sidecar: Option<String>, e
     .map_err(|e| e.to_string())?
 }
 
-/// Develop settings in a sidecar.
-#[derive(Serialize, Default)]
-pub struct Saved {
-    /// crs: names without the prefix.
-    settings: HashMap<String, String>,
-    /// Point curves: ToneCurvePV2012 and its Red, Green and Blue versions.
-    curves: HashMap<String, Vec<String>>,
-    /// Flightroom's own values (fr: names), such as its masks.
-    own: HashMap<String, String>,
-    /// The name of Lightroom's look (crs:Look), such as "Adobe Color".
-    look: Option<String>,
-}
-
 fn sidecar_text(photos: &Photos, sidecar: Option<String>) -> Result<Option<String>, String> {
     match sidecar.and_then(|s| photos.allowed(&s)) {
         Some(s) => photos::read_sidecar(&s),
@@ -480,24 +468,6 @@ fn sidecar_text(photos: &Photos, sidecar: Option<String>) -> Result<Option<Strin
     }
 }
 
-fn saved(text: Option<&str>) -> Saved {
-    // The look keeps its own settings (a CameraProfile and a curve among them):
-    // read without it, so they aren't taken for the photo's.
-    let (text, look) = crate::adobe::split_look(text.unwrap_or(""));
-    let doc = crate::xmp::Doc::new(&text);
-    Saved {
-        settings: doc.all("crs"),
-        curves: ["", "Red", "Green", "Blue"]
-            .iter()
-            .filter_map(|c| {
-                let name = format!("ToneCurvePV2012{c}");
-                doc.get_seq("crs", &name).map(|v| (name, v))
-            })
-            .collect(),
-        own: doc.all("fr"),
-        look: look.as_deref().and_then(crate::adobe::look_name),
-    }
-}
 
 /// A photo's saved settings without decoding it (for pasting settings and presets onto it).
 #[tauri::command]

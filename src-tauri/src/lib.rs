@@ -18,7 +18,7 @@ pub mod migrate;
 pub mod photolib;
 pub mod photos;
 pub mod updater;
-pub mod xmp;
+pub use flightroom_core::xmp;
 
 use tauri::{Manager, RunEvent, WebviewUrl, WebviewWindowBuilder};
 

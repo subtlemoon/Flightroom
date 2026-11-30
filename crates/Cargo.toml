@@ -1,0 +1,12 @@
+# Flightroom 4.0's Rust crates. src-tauri (3.x) stays its own project and uses
+# flightroom-core from here by path.
+[workspace]
+resolver = "2"
+members = ["flightroom-core", "flightroom-engine"]
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"

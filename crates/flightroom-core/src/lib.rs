@@ -6,3 +6,4 @@ pub mod adobe;
 pub mod icc;
 pub mod lens;
 pub mod raw;
+pub mod xmp;

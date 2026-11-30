@@ -1619,4 +1619,16 @@ mod containers {
         assert_eq!(g[4].jpeg.as_deref(), Some("IMG_4.JPG"));
         assert_eq!(g[5].sidecar, None);
     }
+
+    #[test]
+    fn adds_crs_to_a_rating_only_sidecar() {
+        let mut d = crate::xmp::Doc::new(&new_xmp(3));
+        d.set_attr("crs", "Exposure2012", "+0.50", crate::xmp::CRS_NS);
+        d.set_seq("crs", "ToneCurvePV2012", &["0, 0".into(), "255, 255".into()], crate::xmp::CRS_NS);
+        assert!(d.text.contains("xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\""));
+        assert_eq!(read_rating(&d.text), Some(3));
+        assert_eq!(d.get("crs", "Exposure2012").as_deref(), Some("+0.50"));
+        assert!(d.text.contains("</rdf:Description>"));
+        assert_eq!(d.get_seq("crs", "ToneCurvePV2012").unwrap().len(), 2);
+    }
 }
