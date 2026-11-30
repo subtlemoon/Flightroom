@@ -124,7 +124,7 @@ export function ensureEngine() {
   starting ||= requestGpu().then((g) => {
     gpu = g;
     // The photo's big programs compile now (Develop's first frame needs them).
-    import('./webgpu.js').then((m) => gpu === g && m.GPUDev.warm(g.device), () => {});
+    import('./webgpu.js').then((m) => gpu === g && m.GPUDev.warm(g.device)).catch(() => {});
     return g;
   }, (e) => {
     failed = true;
