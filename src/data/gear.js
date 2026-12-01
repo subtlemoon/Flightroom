@@ -222,6 +222,13 @@ export const LENSES = [
   lens({ id: 'sigma-50120-x', brand: 'Sigma', model: '50-120mm F2.8 DC OS | Contemporary (X)', mount: 'Fujifilm X', coverage: 'APS-C', focal: '50-120mm', aperture: 'f/2.8', stabilized: true }),
   lens({ id: 'sigma-50120-rf', brand: 'Sigma', model: '50-120mm F2.8 DC OS | Contemporary (RF)', mount: 'Canon RF', coverage: 'APS-C', focal: '50-120mm', aperture: 'f/2.8', stabilized: true }),
   lens({ id: 'sigma-16300-z', brand: 'Sigma', model: '16-300mm F3.5-6.7 DC OS | Contemporary (Z)', mount: 'Nikon Z', coverage: 'APS-C', focal: '16-300mm', aperture: 'f/3.5-6.7', stabilized: true }),
+  // November 2026
+  lens({ id: 'voigt-35f12asph-z', brand: 'Voigtländer', model: 'Nokton 35mm F1.2 Aspherical (Z)', mount: 'Nikon Z', coverage: 'Full Frame', focal: '35mm', aperture: 'f/1.2', stabilized: false, filterThread: 58, weight: 390, notes: 'Manual focus, with electronic contacts.' }),
+  lens({ id: 'voigt-35f12asph-e', brand: 'Voigtländer', model: 'Nokton 35mm F1.2 Aspherical (E)', mount: 'Sony E', coverage: 'Full Frame', focal: '35mm', aperture: 'f/1.2', stabilized: false, filterThread: 58, weight: 380, notes: 'Manual focus, with electronic contacts.' }),
+  lens({ id: 'sirui-15f16-e', brand: 'Sirui', model: 'Aurora 15mm F1.6 (E)', mount: 'Sony E', coverage: 'Full Frame', focal: '15mm', aperture: 'f/1.6', filterThread: 77, weight: 540 }),
+  lens({ id: 'sirui-15f16-l', brand: 'Sirui', model: 'Aurora 15mm F1.6 (L)', mount: 'L-Mount', coverage: 'Full Frame', focal: '15mm', aperture: 'f/1.6', filterThread: 77, weight: 540 }),
+  lens({ id: 'sirui-24f14-e', brand: 'Sirui', model: 'Aurora 24mm F1.4 (E)', mount: 'Sony E', coverage: 'Full Frame', focal: '24mm', aperture: 'f/1.4', filterThread: 62, weight: 550 }),
+  lens({ id: 'sirui-24f14-l', brand: 'Sirui', model: 'Aurora 24mm F1.4 (L)', mount: 'L-Mount', coverage: 'Full Frame', focal: '24mm', aperture: 'f/1.4', filterThread: 62, weight: 550 }),
 ];
 
 // Adapter AF support levels:

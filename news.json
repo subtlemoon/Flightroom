@@ -2,6 +2,84 @@
   "version": 1,
   "months": [
     {
+      "id": "2026-11",
+      "title": "November 2026",
+      "summary": "A quiet month for the big camera makers, with the excitement pushed into December. Panasonic launched the LUMIX SHX1, its first compact box cinema camera, with a 24MP partially stacked full-frame sensor, IBIS and internal ProRes RAW. Voigtländer brought a redesigned Nokton 35mm f/1.2 to Nikon Z and Sony E, and Sirui widened its budget Aurora autofocus line with a 15mm f/1.6 and 24mm f/1.4. Nikon only released accessories, including a pro rain cover and a square hood for its compact primes, while Canon bundled its Cinema EOS cameras into kits. Fujifilm's X-T6 slipped out of November and is now set for its X Summit on December 2.",
+      "forYou": "The Voigtländer Nokton 35mm f/1.2 (Z, 390 g) is the only new native lens for your Z7 II, and it's manual focus. Sirui's Aurora lenses won't reach Z mount until early 2027. Nothing new for your FTZ and F-mount lenses.",
+      "items": [
+        {
+          "date": "2026-11-17",
+          "brand": "Panasonic",
+          "kind": "Cinema",
+          "name": "LUMIX SHX1",
+          "highlights": [
+            "24.1MP partially stacked full-frame sensor with 5-axis IBIS, about 984 g",
+            "6K open gate, unlimited 4K 120p, internal ProRes RAW, Blackmagic RAW to SSD",
+            "CFexpress Type B + SD slots, Micro V-mount power"
+          ],
+          "price": "Not announced (varies by region)",
+          "availability": "In stages from December 2026",
+          "source": "https://news.panasonic.com/global/press/en261117-1",
+          "note": "Not in the catalog yet: battery model not stated (runs on Micro V-mount)."
+        },
+        {
+          "date": "2026-11-13",
+          "brand": "Voigtländer",
+          "kind": "Lens",
+          "name": "Nokton 35mm F1.2 Aspherical (Z / E)",
+          "catalogId": "voigt-35f12asph-z",
+          "highlights": [
+            "Redesigned manual-focus 35mm f/1.2 with electronic contacts",
+            "390 g (Z), 380 g (E), 58mm filters"
+          ],
+          "price": "¥143,000",
+          "availability": "December 2026",
+          "source": "https://nikonrumors.com/2026/11/13/new-voigtlander-nokton-35mm-f-1-2-aspherical-full-frame-lens-for-nikon-z-mount-announced-today.aspx/"
+        },
+        {
+          "date": "2026-11-09",
+          "brand": "Sirui",
+          "kind": "Lens",
+          "name": "Aurora 15mm F1.6 and 24mm F1.4",
+          "catalogId": "sirui-24f14-e",
+          "highlights": [
+            "Fast full-frame autofocus primes, 540 g and 550 g",
+            "Sony E and L-Mount now; Nikon Z and Fujifilm X in Q1 2027"
+          ],
+          "price": "$599 (15mm), $499 (24mm)",
+          "availability": "Sony E and L-Mount in 2026",
+          "source": "https://www.newsshooter.com/2026/11/09/sirui-announces-the-aurora-15mm-f1-6-24mm-f1-4/"
+        },
+        {
+          "date": "2026-11-03",
+          "brand": "Nikon",
+          "kind": "Accessory",
+          "name": "NRC-03 rain cover, Akagera strap, NPG004 gloves, HN-OG01 hood",
+          "highlights": [
+            "Rain Cover Professional NRC-03 (L/S) with ND eyecup for Z9, Z8, Zf",
+            "HN-OG01 aluminium square hood for the Z 40mm f/2 and Z 28mm f/2.8"
+          ],
+          "price": "Not stated",
+          "availability": "November 13-19, 2026",
+          "source": "https://en.pronews.com/news/20261103130516544.html"
+        },
+        {
+          "date": "2026-11-06",
+          "brand": "Canon",
+          "kind": "Cinema",
+          "name": "Cinema EOS C50 and C80 kits",
+          "highlights": [
+            "C50 and C80 bundled with the RF 20-50mm F4 L PZ or RF 24-105mm F4 L",
+            "C50 Videographer Kit adds a shotgun mic, headphones and a variable ND"
+          ],
+          "price": "From $5,098",
+          "availability": "Mid-November 2026",
+          "source": "https://ymcinema.com/2026/11/06/canon-cinema-eos-c50-c80-camera-kits-2026/",
+          "note": "Kits of existing gear, nothing new to add to the catalog."
+        }
+      ]
+    },
+    {
       "id": "2026-10",
       "title": "October 2026",
       "summary": "A lens month, and finally a big one for Nikon. Nikon released the NIKKOR Z 120-300mm f/2.8 TC VR S, the first constant f/2.8 telephoto zoom with a built-in 1.4x teleconverter, aimed squarely at sports. Third-party makers kept filling out Z mount: Tamron brought its 20-40mm f/2.8 and a new 16-50mm f/2.8 APS-C zoom, Viltrox finished its f/1.4 Pro trio with a 35mm, and Sigma ported its 16-300mm superzoom. Sigma also announced the fp2, a tiny full-frame L-mount camera with a partially stacked sensor and 6K open gate, plus a compact 50-120mm f/2.8 for APS-C and an all-metal 50mm f/1.4 CL. Sony, Canon and Panasonic were quiet, and Fujifilm raised its prices in Japan instead of launching anything.",
