@@ -26,11 +26,14 @@ OffscreenCanvas.prototype.getContext = function (kind, ...rest) {
 
 // --- the recorder -----------------------------------------------------------
 let log = null, chunks = [], size = 0, depth = 0;
+// Exports send big parts of the photo: their half floats are left out of the log (4.0 makes its own).
+let skipHalf = false;
 const blob = (data) => {
   if (data == null) return null;
   let a = data;
   if (Array.isArray(a)) a = Float32Array.from(a);
   const type = a instanceof Float32Array ? 'f32' : a instanceof Uint16Array ? 'u16' : 'u8';
+  if (skipHalf && type === 'u16') return { off: 0, len: 0, type, skipped: true };
   const bytes = new Uint8Array(a.buffer, a.byteOffset, a.byteLength).slice();
   const ref = { off: size, len: a.length, type };
   chunks.push(bytes); size += bytes.length;
@@ -155,8 +158,9 @@ window.runExport = async ({ name, photo, set = {}, edge = 2048 }) => {
     finish: () => 'ok',
     cancel: () => {},
   };
-  log = []; chunks = []; size = 0;
+  log = []; chunks = []; size = 0; skipHalf = true;
   await exportPhoto({ id: photo, name: photo }, info, s, { longEdge: edge, quality: 92, sink });
+  skipHalf = false;
   const out = { name, photo, set, edge, export: true, w: W, h: H, asShot, s, adapter: g.info, log };
   log = null;
   const bin = new Uint8Array(size);

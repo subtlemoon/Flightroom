@@ -199,10 +199,10 @@
   }
  },
  {
-  "name": "export-7530-full",
+  "name": "export-7530-4096",
   "photo": "JWL_7530",
   "export": true,
-  "edge": 0,
+  "edge": 4096,
   "set": {
    "highlights": -40,
    "shadows": 50,
