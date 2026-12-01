@@ -18,7 +18,7 @@ use std::sync::{Mutex, OnceLock};
 /// A hue/saturation map or look table: `dims` = hue, saturation and value
 /// divisions; `data` = (hue shift in degrees, saturation scale, value scale)
 /// for each entry, value-major, then hue, then saturation.
-#[derive(Serialize, Clone, Debug, PartialEq)]
+#[derive(Serialize, serde::Deserialize, Clone, Debug, PartialEq)]
 pub struct HueSatMap {
     pub dims: [u32; 3],
     pub data: Vec<f32>,
@@ -27,7 +27,7 @@ pub struct HueSatMap {
 }
 
 /// One illuminant of a profile.
-#[derive(Serialize, Clone, Debug)]
+#[derive(Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Illuminant {
     /// Colour temperature, as Adobe's DNG SDK assigns it to the illuminant.
     pub temp: f64,
@@ -38,7 +38,7 @@ pub struct Illuminant {
     pub hue_sat: Option<HueSatMap>,
 }
 
-#[derive(Serialize, Clone, Debug)]
+#[derive(Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Dcp {
     pub name: String,
     pub camera: String,
@@ -51,7 +51,7 @@ pub struct Dcp {
 }
 
 /// A Lightroom look (such as Adobe Color): its look table and its point curve.
-#[derive(Serialize, Clone, Debug, PartialEq)]
+#[derive(Serialize, serde::Deserialize, Clone, Debug, PartialEq)]
 pub struct Look {
     pub name: String,
     pub table: Option<HueSatMap>,
@@ -532,7 +532,7 @@ fn find_look(dirs: &[PathBuf], name: &str) -> Option<Look> {
 // --- What Develop asks for -------------------------------------------------
 
 /// Lightroom's profiles and looks for a photo's camera.
-#[derive(Serialize, Clone, Default)]
+#[derive(Serialize, serde::Deserialize, Clone, Default, Debug)]
 pub struct Adobe {
     /// "Adobe Standard" and "Camera Standard", when Lightroom has them for this camera.
     pub profiles: HashMap<String, Dcp>,

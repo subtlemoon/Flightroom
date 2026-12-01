@@ -237,16 +237,16 @@ pub fn empty() -> String {
 }
 
 /// Develop settings in a sidecar.
-#[derive(serde::Serialize, Default, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Default, Debug, Clone)]
 pub struct Saved {
     /// crs: names without the prefix.
-    settings: HashMap<String, String>,
+    pub settings: HashMap<String, String>,
     /// Point curves: ToneCurvePV2012 and its Red, Green and Blue versions.
-    curves: HashMap<String, Vec<String>>,
+    pub curves: HashMap<String, Vec<String>>,
     /// Flightroom's own values (fr: names), such as its masks.
-    own: HashMap<String, String>,
+    pub own: HashMap<String, String>,
     /// The name of Lightroom's look (crs:Look), such as "Adobe Color".
-    look: Option<String>,
+    pub look: Option<String>,
 }
 
 /// The develop settings in a sidecar's text.
