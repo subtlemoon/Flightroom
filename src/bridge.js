@@ -49,6 +49,11 @@ export const bridge = inApp ? {
   downloadUpdate: () => call('update_download'),
   displayProfile: () => call('display_profile'),
   onUpdateStatus: (fn) => onEvent('update:status', fn),
+  // Flightroom 4.0: a separate app, only offered here (it never installs by itself).
+  getFourStatus: () => invoke('four_status'),
+  getFour: () => call('four_get'),
+  openFour: () => call('four_open'),
+  onFourStatus: (fn) => onEvent('update:four', fn),
   openUrl: (url) => openUrl(url).catch((err) => console.error('Could not open link', err)),
   // Opens the file's folder in Explorer with the file selected.
   reveal: (path) => revealItemInDir(path).catch((err) => console.error('Could not show the file', err)),

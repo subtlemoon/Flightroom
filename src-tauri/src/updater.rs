@@ -18,6 +18,11 @@ use tauri::{AppHandle, Emitter, Manager};
 const LATEST_URL: &str = "https://github.com/subtlemoon/Flightroom/releases/latest/download/latest.json";
 const RELEASE_URL: &str = "https://github.com/subtlemoon/Flightroom/releases/download";
 pub const INSTALLER_PREFIX: &str = "Flightroom-Setup";
+/// Flightroom 4.0, a separate app with its own updates: a prerelease that is never
+/// "latest", so this updater never installs it. 3.x only says it's there, and gets
+/// its installer when asked ("Get Flightroom 4.0"), with the installer's own window.
+const FOUR_URL: &str = "https://github.com/subtlemoon/Flightroom/releases/download/flightroom-4";
+const FOUR_PREFIX: &str = "Flightroom-4";
 
 #[derive(Clone, Serialize)]
 pub struct Status {
@@ -40,6 +45,80 @@ pub struct Updater {
     busy: Mutex<bool>,
     /// A new major version (2 -> 3) only downloads once asked for ("Update" in the app).
     major_ok: Mutex<bool>,
+    four: Mutex<Option<Four>>,
+}
+
+#[derive(Clone, Serialize, Default)]
+pub struct Four {
+    version: String,
+    /// "" | downloading | started | error
+    state: String,
+    message: String,
+    /// Already on this PC (in its usual folder).
+    installed: bool,
+}
+
+fn four_exe() -> Option<PathBuf> {
+    let p = dirs_local().join("Programs").join("Flightroom 4 Preview").join("flightroom4.exe");
+    p.exists().then_some(p)
+}
+
+fn dirs_local() -> PathBuf {
+    std::env::var_os("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(std::env::temp_dir)
+}
+
+fn set_four(app: &AppHandle, f: impl FnOnce(&mut Four)) {
+    let st = app.state::<Updater>();
+    let mut g = st.four.lock().unwrap();
+    let four = g.get_or_insert_with(Four::default);
+    f(four);
+    four.installed = four_exe().is_some();
+    let _ = app.emit("update:four", four.clone());
+}
+
+/// Whether Flightroom 4.0 is published (only says so; never downloads by itself).
+fn four_check(app: &AppHandle) {
+    let Ok(mut res) = agent().get(&format!("{FOUR_URL}/latest.json?t={}", now())).call() else { return };
+    let Ok(latest) = res.body_mut().read_json::<Latest>() else { return };
+    set_four(app, |f| f.version = latest.version);
+}
+
+fn four_get_inner(app: &AppHandle) -> Result<(), String> {
+    let latest: Latest = agent()
+        .get(&format!("{FOUR_URL}/latest.json?t={}", now()))
+        .call()
+        .map_err(|e| e.to_string())?
+        .body_mut()
+        .read_json()
+        .map_err(|e| e.to_string())?;
+    if !latest.file.starts_with(FOUR_PREFIX) || !latest.file.ends_with(".exe") || latest.file.contains(['/', '\\']) {
+        return Err("the release lists an unexpected file".into());
+    }
+    let dir = app.path().app_local_data_dir().map_err(|e| e.to_string())?.join("flightroom4");
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let path = dir.join(&latest.file);
+    let mut res = agent().get(&format!("{FOUR_URL}/{}", latest.file)).call().map_err(|e| e.to_string())?;
+    let mut reader = res.body_mut().with_config().limit(1 << 30).reader();
+    let mut out = fs::File::create(&path).map_err(|e| e.to_string())?;
+    let mut hash = Sha256::new();
+    let mut buf = vec![0u8; 256 * 1024];
+    loop {
+        let n = reader.read(&mut buf).map_err(|e| e.to_string())?;
+        if n == 0 {
+            break;
+        }
+        hash.update(&buf[..n]);
+        out.write_all(&buf[..n]).map_err(|e| e.to_string())?;
+    }
+    drop(out);
+    if hex::encode(hash.finalize()) != latest.sha256.to_lowercase() {
+        let _ = fs::remove_file(&path);
+        return Err("the download was damaged (checksum mismatch)".into());
+    }
+    // Its own installer window: you choose to install it, and it goes next to this app.
+    std::process::Command::new(&path).spawn().map_err(|e| format!("couldn't start the installer: {e}"))?;
+    Ok(())
 }
 
 /// Whether going from `current` to `candidate` is a big jump (a new major
@@ -167,6 +246,7 @@ pub fn check(app: &AppHandle) {
     }
     let app = app.clone();
     std::thread::spawn(move || {
+        four_check(&app);
         if let Err(e) = check_inner(&app) {
             // A failed later check (say, offline) doesn't undo an update that's already downloaded.
             let ready = app.state::<Updater>().ready.lock().unwrap().clone();
@@ -233,6 +313,40 @@ pub fn update_check(app: AppHandle) {
 pub fn update_download(app: AppHandle) {
     *app.state::<Updater>().major_ok.lock().unwrap() = true;
     check(&app);
+}
+
+#[tauri::command]
+pub fn four_status(app: AppHandle) -> Option<Four> {
+    let mut f = app.state::<Updater>().four.lock().unwrap().clone()?;
+    f.installed = four_exe().is_some();
+    Some(f)
+}
+
+/// "Get Flightroom 4.0": downloads its installer and opens it (nothing installs without you).
+#[tauri::command]
+pub fn four_get(app: AppHandle) {
+    set_four(&app, |f| {
+        f.state = "downloading".into();
+        f.message = "Downloading Flightroom 4.0…".into();
+    });
+    std::thread::spawn(move || match four_get_inner(&app) {
+        Ok(()) => set_four(&app, |f| {
+            f.state = "started".into();
+            f.message = "The Flightroom 4.0 installer is open".into();
+        }),
+        Err(e) => set_four(&app, |f| {
+            f.state = "error".into();
+            f.message = format!("Couldn't get Flightroom 4.0: {e}");
+        }),
+    });
+}
+
+/// "Open Flightroom 4.0" once it's installed.
+#[tauri::command]
+pub fn four_open() {
+    if let Some(p) = four_exe() {
+        let _ = std::process::Command::new(p).spawn();
+    }
 }
 
 /// "Restart now": closes, installs silently, and opens the new version.
