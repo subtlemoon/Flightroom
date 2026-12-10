@@ -100,7 +100,32 @@ function UpdatesCard() {
           : <button className="btn" disabled={busy} onClick={() => bridge.checkForUpdates()}><Icon name="refresh" size={16} />Check now</button>}
       </div>
       <p className="muted small">Fixes download in the background and install when you close the app. A new major version (like 3.0) waits until you choose Update.</p>
+      <FourOffer />
     </section>
+  );
+}
+
+// Flightroom 4.0 is a separate app with its own updates: only offered, never installed by itself.
+function FourOffer() {
+  const bridge = app;
+  const [four, setFour] = useState(null);
+  useEffect(() => {
+    if (!bridge?.getFourStatus) return;
+    bridge.getFourStatus().then(setFour);
+    return bridge.onFourStatus(setFour);
+  }, [bridge]);
+  if (!four?.version) return null;
+  const busy = four.state === 'downloading';
+  return (
+    <div className="update-row" style={{ marginTop: 12 }}>
+      <div className="grow">
+        <div className="update-version">Flightroom 4.0 is available ({four.version})</div>
+        <div className="muted small">{four.message || 'A separate, faster app that installs next to this one. This version keeps working and keeps its own updates.'}</div>
+      </div>
+      {four.installed
+        ? <button className="btn" onClick={() => bridge.openFour()}>Open Flightroom 4.0</button>
+        : <button className="btn" disabled={busy} onClick={() => bridge.getFour()}>Get Flightroom 4.0</button>}
+    </div>
   );
 }
 
