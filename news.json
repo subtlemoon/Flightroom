@@ -2,11 +2,172 @@
   "version": 1,
   "months": [
     {
+      "id": "2026-12",
+      "title": "December 2026",
+      "summary": "Two APS-C flagships landed a day apart. Fujifilm launched the X-T6 on December 2 with a 40MP sensor, 8K video and 8-stop IBIS, next to an XF 50-140mm f/2.8 II that is 38% lighter than the old one. Nikon answered on December 3 with the Z70, a 41MP APS-C body with internal 8K 60p N-RAW, and said a DX 8-16mm f/2.8 zoom is in development. The rest of the month belonged to budget lens makers, with f/1.2 APS-C primes from Viltrox and Meike, a $135 pancake from SG-image and a tilt-shift 24mm from TTArtisan. Hasselblad added a 65mm f/1.7 for its medium format cameras. We found no new cameras or lenses from Sony or Canon.",
+      "forYou": "The Z70 is the one to look at: it takes your Z 24-70, your F-mount lenses through an FTZ adapter, and the same EN-EL15c battery and CFexpress B and SD cards as your Z7 II. Its APS-C crop makes your 70-200 frame like a 105-300mm, which helps for sports. The Viltrox, Meike and SG-image lenses are APS-C, so they'd put your Z7 II in crop mode. The TTArtisan tilt-shift is the only new full-frame Z lens, and it's manual focus.",
+      "items": [
+        {
+          "date": "2026-12-03",
+          "brand": "Nikon",
+          "kind": "Camera",
+          "name": "Z70",
+          "catalogId": "nikon-z70",
+          "highlights": [
+            "41MP APS-C sensor with up to 7.5 stops of IBIS, 682 g with battery and card",
+            "Internal 8K 60p N-RAW, plus ProRes RAW and ProRes 422 HQ",
+            "CFexpress Type B + SD slots, EN-EL15c battery"
+          ],
+          "price": "$2,199.95 body",
+          "availability": "Mid-December 2026",
+          "source": "https://www.dpreview.com/reviews/nikon-z70-review-the-aps-c-flagship-dx-fans-have-waited-for/"
+        },
+        {
+          "date": "2026-12-03",
+          "brand": "Nikon",
+          "kind": "In development",
+          "name": "NIKKOR Z DX 8-16mm f/2.8 VR",
+          "highlights": [
+            "Constant f/2.8 ultra-wide zoom for APS-C Z bodies, with VR"
+          ],
+          "price": "Not announced",
+          "availability": "No release date yet",
+          "source": "https://www.cined.com/nikon-nikkor-z-dx-8-16mm-f-2-8-vr-in-development-constant-f-2-8-ultra-wide-zoom-for-aps-c/"
+        },
+        {
+          "date": "2026-12-02",
+          "brand": "Fujifilm",
+          "kind": "Camera",
+          "name": "X-T6",
+          "catalogId": "fuji-xt6",
+          "highlights": [
+            "40.2MP X-Trans CMOS 6 HR, up to 8 stops of IBIS, 578 g with battery and card",
+            "8K 30p in 10-bit 4:2:2 H.265",
+            "Two UHS-II SD slots, new NP-W255 battery (NP-W235 also works)"
+          ],
+          "price": "$2,099.95 body, $2,499.95 with XF 16-50mm",
+          "availability": "Late December 2026",
+          "source": "https://fstoppers.com/gear/fujifilm-announces-x-t6-8k-video-plus-38-lighter-xf-50-140mm-f28-ii-905749"
+        },
+        {
+          "date": "2026-12-02",
+          "brand": "Fujifilm",
+          "kind": "Lens",
+          "name": "XF 50-140mm F2.8 R LM OIS WR II",
+          "catalogId": "fuji-50140ii",
+          "highlights": [
+            "615 g, down from 995 g, with 5.5-stop stabilization",
+            "72mm filters, 0.5 m close focus, works with the 1.4x and 2x teleconverters"
+          ],
+          "price": "$1,799.95",
+          "availability": "February 2027",
+          "source": "https://fstoppers.com/gear/fujifilm-announces-x-t6-8k-video-plus-38-lighter-xf-50-140mm-f28-ii-905749"
+        },
+        {
+          "date": "2026-12-10",
+          "brand": "Viltrox",
+          "kind": "Lens",
+          "name": "AF 40mm F1.2 Pro",
+          "catalogId": "viltrox-40f12pro-z",
+          "highlights": [
+            "Fast APS-C autofocus prime (60mm equivalent) for Nikon Z, Sony E and Fujifilm X",
+            "About 500 g, 67mm filters, dust and splash resistant"
+          ],
+          "price": "$499",
+          "availability": "Now",
+          "source": "https://opticallimits.com/news/viltrox-af-40mm-f-1-2-pro-aps-c-announced/"
+        },
+        {
+          "date": "2026-12-08",
+          "brand": "Meike",
+          "kind": "Lens",
+          "name": "AF 35mm F1.2 Mix",
+          "catalogId": "meike-35f12mix-z",
+          "highlights": [
+            "APS-C autofocus prime for Nikon Z, Sony E and Fujifilm X",
+            "417 g, 62mm filters"
+          ],
+          "price": "$449",
+          "availability": "Now",
+          "source": "https://www.newsshooter.com/2026/12/08/meike-35mm-f1-2-mix-aps-c-autofocus-lens/"
+        },
+        {
+          "date": "2026-12-08",
+          "brand": "TTArtisan",
+          "kind": "Lens",
+          "name": "Tilt-Shift 24mm F5.6 ASPH",
+          "catalogId": "ttartisan-ts24-z",
+          "highlights": [
+            "Full-frame manual lens with 8 mm shift and 8 degrees of tilt, 67mm filters",
+            "Nikon Z, Sony E, Canon RF and L-Mount; the Fujifilm G version has no tilt"
+          ],
+          "price": "Not stated",
+          "availability": "Preorder",
+          "source": "https://photorumors.com/2026/12/08/new-ttartisan-24mm-f-5-6-asph-tilt-shift-lens-announced-e-z-rf-l-g/"
+        },
+        {
+          "date": "2026-12-21",
+          "brand": "SG-image",
+          "kind": "Lens",
+          "name": "AF 18mm F2.2",
+          "catalogId": "sgimage-18f22-z",
+          "highlights": [
+            "Pancake autofocus lens, 122 g on Fujifilm X, 34mm filters",
+            "Nikon Z, Sony E, Fujifilm X and Micro Four Thirds"
+          ],
+          "price": "$135",
+          "availability": "Now",
+          "source": "https://photorumors.com/2026/12/21/new-sg-image-af-18mm-f-2-2-pancake-lens-now-available-for-sony-e-fuji-x-nikon-z-and-mft/"
+        },
+        {
+          "date": "2026-12-28",
+          "brand": "SG-image",
+          "kind": "Lens",
+          "name": "Horizon AF 55mm F2 for Fujifilm GFX",
+          "catalogId": "sgimage-55f2-g",
+          "highlights": [
+            "Budget autofocus prime for medium format, 393 g, 58mm filters"
+          ],
+          "price": "CN¥1,980 (about $300)",
+          "availability": "December 31, 2026 in China",
+          "source": "https://www.fujirumors.com/sg-image-horizon-af-55mm-f-2-for-fujifilm-gfx-launches-at-about-300-usd/"
+        },
+        {
+          "date": "2026-12-17",
+          "brand": "Hasselblad",
+          "kind": "Lens",
+          "name": "XCD 1,7/65E",
+          "highlights": [
+            "65mm f/1.7 for 100MP medium format, 778 g, 82mm filters",
+            "Leaf shutter with flash sync up to 1/4000 s"
+          ],
+          "price": "$5,199",
+          "availability": "Preorder",
+          "source": "https://photorumors.com/2026/12/17/hasselblad-introduces-new-flagship-standard-prime-lens-the-xcd-17-65e/",
+          "note": "Not in the catalog: Hasselblad XCD mount isn't covered."
+        }
+      ]
+    },
+    {
       "id": "2026-11",
       "title": "November 2026",
       "summary": "A quiet month for the big camera makers, with the excitement pushed into December. Panasonic launched the LUMIX SHX1, its first compact box cinema camera, with a 24MP partially stacked full-frame sensor, IBIS and internal ProRes RAW. Voigtländer brought a redesigned Nokton 35mm f/1.2 to Nikon Z and Sony E, and Sirui widened its budget Aurora autofocus line with a 15mm f/1.6 and 24mm f/1.4. Nikon only released accessories, including a pro rain cover and a square hood for its compact primes, while Canon bundled its Cinema EOS cameras into kits. Fujifilm's X-T6 slipped out of November and is now set for its X Summit on December 2.",
-      "forYou": "The Voigtländer Nokton 35mm f/1.2 (Z, 390 g) is the only new native lens for your Z7 II, and it's manual focus. Sirui's Aurora lenses won't reach Z mount until early 2027. Nothing new for your FTZ and F-mount lenses.",
+      "forYou": "Two new native lenses fit your Z7 II: the TTArtisan AF 12mm f/2.8 ($489) for ultra-wide shots, and the manual-focus Voigtländer Nokton 35mm f/1.2 (390 g). Sirui's Aurora lenses won't reach Z mount until early 2027. Nothing new for your FTZ and F-mount lenses.",
       "items": [
+        {
+          "date": "2026-11-24",
+          "brand": "TTArtisan",
+          "kind": "Lens",
+          "name": "AF 12mm F2.8 ASPH",
+          "catalogId": "ttartisan-12f28-z",
+          "highlights": [
+            "Full-frame autofocus ultra-wide for Nikon Z and Sony E",
+            "About 336-349 g, 82mm filters on the included holder"
+          ],
+          "price": "$489",
+          "availability": "Late November 2026",
+          "source": "https://www.redsharknews.com/ttartisan-af-12mm-f2-8-asph-ultra-wide-lens"
+        },
         {
           "date": "2026-11-17",
           "brand": "Panasonic",
@@ -204,9 +365,24 @@
     {
       "id": "2026-09",
       "title": "September 2026",
-      "summary": "A big month for telephoto lenses and a quiet one for Nikon. Sony shrank the super-telephoto with a sub-1 kg 400mm f/4.5 and 600mm f/6.3, and added its first full-frame fisheye zoom. Canon finally put IBIS in its cheapest full-frame body with the EOS R8 Mark II. Fujifilm gave X shooters a 400mm f/4.5 prime, and Sigma filled out its E and L lineups with an 85mm f/1.2 and a wide 20-60mm walkaround zoom. OM System revived the PEN name. Nikon only announced products in development: nine cinema lenses built with RED, and firmware 2.0 for the ZR.",
-      "forYou": "Nothing new for your Z7 II this month. Nikon's announcements are development notices only, and the new Sigma lenses are E and L mount.",
+      "summary": "A big month for telephoto lenses. Sony shrank the super-telephoto with a sub-1 kg 400mm f/4.5 and 600mm f/6.3, and added its first full-frame fisheye zoom. Canon finally put IBIS in its cheapest full-frame body with the EOS R8 Mark II. Fujifilm gave X shooters a 400mm f/4.5 prime, and Sigma filled out its E and L lineups with an 85mm f/1.2 and a wide 20-60mm walkaround zoom. OM System revived the PEN name. Nikon launched the Z5IIC, a full-frame body without a viewfinder, and announced nine cinema lenses built with RED and firmware 2.0 for the ZR as in development.",
+      "forYou": "Nothing that upgrades your Z7 II this month. The Z5IIC takes your Z lens, FTZ and EN-EL15c battery, but it has half the resolution and no viewfinder. The new Sigma lenses are E and L mount.",
       "items": [
+        {
+          "date": "2026-09-23",
+          "brand": "Nikon",
+          "kind": "Camera",
+          "name": "Z5IIC",
+          "catalogId": "nikon-z5iic",
+          "highlights": [
+            "24.5MP full-frame body with no viewfinder, 620 g with battery and card",
+            "5-axis IBIS, 4K 30p uncropped, 4K 60p in DX crop, 12-bit N-RAW",
+            "Single UHS-II SD slot"
+          ],
+          "price": "$1,399.95 body, $1,699.95 with Z 24-50mm",
+          "availability": "Mid-October 2026",
+          "source": "https://www.newsshooter.com/2026/09/23/nikon-z5iic-announced/"
+        },
         {
           "date": "2026-09-15",
           "brand": "Canon",

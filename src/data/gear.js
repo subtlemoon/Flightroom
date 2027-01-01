@@ -92,9 +92,13 @@ export const BODIES = [
   body({ id: 'pana-g9ii', brand: 'Panasonic', model: 'Lumix G9II', mount: 'Micro Four Thirds', sensor: 'Micro Four Thirds', megapixels: 25, ibis: true, maxVideo: '5.7K 30p', rawFormat: 'RW2', videoFormats: ['ProRes 422 HQ', 'H.265 (HEVC)', 'H.264'], cardSlots: ['SD', 'SD'], battery: 'DMW-BLK22', shoe: 'Panasonic TTL', weight: 658, year: 2023 }),
   // September 2026
   body({ id: 'canon-r8ii', brand: 'Canon', model: 'EOS R8 Mark II', mount: 'Canon RF', sensor: 'Full Frame', megapixels: 24.2, ibis: true, maxVideo: '4K 60p (6K oversampled)', rawFormat: 'CR3', videoFormats: ['H.265 (HEVC)', 'H.264'], cardSlots: ['SD'], battery: 'LP-E17', shoe: 'Canon Multi-function', weight: 546, year: 2026 }),
+  body({ id: 'nikon-z5iic', brand: 'Nikon', model: 'Z5IIC', mount: 'Nikon Z', sensor: 'Full Frame', megapixels: 24.5, ibis: true, maxVideo: '4K 60p (crop)', rawFormat: 'NEF', videoFormats: ['N-RAW', 'H.265 (HEVC)'], cardSlots: ['SD'], battery: 'EN-EL15c', weight: 620, year: 2026, notes: 'No viewfinder, screen only.' }),
   // October 2026
   body({ id: 'sigma-fp2', brand: 'Sigma', model: 'fp2', mount: 'L-Mount', sensor: 'Full Frame', megapixels: 24.6, ibis: false, maxVideo: '6K 60p open gate', rawFormat: 'DNG', videoFormats: ['ProRes RAW'], cardSlots: ['SD'], battery: 'BP-91', weight: 446, year: 2026,
     notes: 'No IBIS (electronic stabilization for video only). 70 GB internal storage. ProRes RAW records to an external SSD over USB-C.' }),
+  // December 2026
+  body({ id: 'nikon-z70', brand: 'Nikon', model: 'Z70', mount: 'Nikon Z', sensor: 'APS-C', megapixels: 41, ibis: true, maxVideo: '8K 60p RAW', rawFormat: 'NEF', videoFormats: ['N-RAW', 'ProRes RAW', 'ProRes 422 HQ', 'H.265 (HEVC)', 'H.264'], cardSlots: ['CFexpress B', 'SD'], battery: 'EN-EL15c', shoe: 'Nikon i-TTL', weight: 682, year: 2026, notes: 'Digital accessory shoe that also takes regular flashes.' }),
+  body({ id: 'fuji-xt6', brand: 'Fujifilm', model: 'X-T6', mount: 'Fujifilm X', sensor: 'APS-C', megapixels: 40.2, ibis: true, maxVideo: '8K 30p', rawFormat: 'RAF', videoFormats: ['H.265 (HEVC)', 'H.264'], cardSlots: ['SD', 'SD'], battery: 'NP-W255', batteryAlso: [{ model: 'NP-W235', note: 'The older NP-W235 works too.' }], shoe: 'Fujifilm TTL', weight: 578, year: 2026 }),
 ];
 
 // fType applies to Nikon F lenses: how they focus, which decides adapter support.
@@ -229,6 +233,26 @@ export const LENSES = [
   lens({ id: 'sirui-15f16-l', brand: 'Sirui', model: 'Aurora 15mm F1.6 (L)', mount: 'L-Mount', coverage: 'Full Frame', focal: '15mm', aperture: 'f/1.6', filterThread: 77, weight: 540 }),
   lens({ id: 'sirui-24f14-e', brand: 'Sirui', model: 'Aurora 24mm F1.4 (E)', mount: 'Sony E', coverage: 'Full Frame', focal: '24mm', aperture: 'f/1.4', filterThread: 62, weight: 550 }),
   lens({ id: 'sirui-24f14-l', brand: 'Sirui', model: 'Aurora 24mm F1.4 (L)', mount: 'L-Mount', coverage: 'Full Frame', focal: '24mm', aperture: 'f/1.4', filterThread: 62, weight: 550 }),
+  // TTArtisan 12mm was announced in November, the rest in December 2026
+  lens({ id: 'ttartisan-12f28-z', brand: 'TTArtisan', model: 'AF 12mm F2.8 ASPH (Z)', mount: 'Nikon Z', coverage: 'Full Frame', focal: '12mm', aperture: 'f/2.8', filterThread: 82, notes: 'Filters go on the included 82mm holder.' }),
+  lens({ id: 'ttartisan-12f28-e', brand: 'TTArtisan', model: 'AF 12mm F2.8 ASPH (E)', mount: 'Sony E', coverage: 'Full Frame', focal: '12mm', aperture: 'f/2.8', filterThread: 82, notes: 'Filters go on the included 82mm holder.' }),
+  lens({ id: 'fuji-50140ii', brand: 'Fujifilm', model: 'XF 50-140mm F2.8 R LM OIS WR II', mount: 'Fujifilm X', coverage: 'APS-C', focal: '50-140mm', aperture: 'f/2.8', stabilized: true, filterThread: 72, weight: 615 }),
+  lens({ id: 'viltrox-40f12pro-z', brand: 'Viltrox', model: 'AF 40mm F1.2 Pro (Z)', mount: 'Nikon Z', coverage: 'APS-C', focal: '40mm', aperture: 'f/1.2', stabilized: false, filterThread: 67, weight: 500 }),
+  lens({ id: 'viltrox-40f12pro-e', brand: 'Viltrox', model: 'AF 40mm F1.2 Pro (E)', mount: 'Sony E', coverage: 'APS-C', focal: '40mm', aperture: 'f/1.2', stabilized: false, filterThread: 67, weight: 500 }),
+  lens({ id: 'viltrox-40f12pro-x', brand: 'Viltrox', model: 'AF 40mm F1.2 Pro (X)', mount: 'Fujifilm X', coverage: 'APS-C', focal: '40mm', aperture: 'f/1.2', stabilized: false, filterThread: 67, weight: 500 }),
+  lens({ id: 'meike-35f12mix-z', brand: 'Meike', model: 'AF 35mm F1.2 Mix (Z)', mount: 'Nikon Z', coverage: 'APS-C', focal: '35mm', aperture: 'f/1.2', filterThread: 62, weight: 417 }),
+  lens({ id: 'meike-35f12mix-e', brand: 'Meike', model: 'AF 35mm F1.2 Mix (E)', mount: 'Sony E', coverage: 'APS-C', focal: '35mm', aperture: 'f/1.2', filterThread: 62, weight: 417 }),
+  lens({ id: 'meike-35f12mix-x', brand: 'Meike', model: 'AF 35mm F1.2 Mix (X)', mount: 'Fujifilm X', coverage: 'APS-C', focal: '35mm', aperture: 'f/1.2', filterThread: 62, weight: 417 }),
+  lens({ id: 'sgimage-18f22-z', brand: 'SG-image', model: 'AF 18mm F2.2 (Z)', mount: 'Nikon Z', coverage: 'APS-C', focal: '18mm', aperture: 'f/2.2', filterThread: 34 }),
+  lens({ id: 'sgimage-18f22-e', brand: 'SG-image', model: 'AF 18mm F2.2 (E)', mount: 'Sony E', coverage: 'APS-C', focal: '18mm', aperture: 'f/2.2', filterThread: 34 }),
+  lens({ id: 'sgimage-18f22-x', brand: 'SG-image', model: 'AF 18mm F2.2 (X)', mount: 'Fujifilm X', coverage: 'APS-C', focal: '18mm', aperture: 'f/2.2', filterThread: 34, weight: 122 }),
+  lens({ id: 'sgimage-18f22-mft', brand: 'SG-image', model: 'AF 18mm F2.2 (MFT)', mount: 'Micro Four Thirds', coverage: 'Micro Four Thirds', focal: '18mm', aperture: 'f/2.2', filterThread: 34 }),
+  lens({ id: 'ttartisan-ts24-z', brand: 'TTArtisan', model: 'Tilt-Shift 24mm F5.6 ASPH (Z)', mount: 'Nikon Z', coverage: 'Full Frame', focal: '24mm', aperture: 'f/5.6', filterThread: 67, notes: 'Manual focus. Shift 8 mm, tilt 8 degrees each way.' }),
+  lens({ id: 'ttartisan-ts24-e', brand: 'TTArtisan', model: 'Tilt-Shift 24mm F5.6 ASPH (E)', mount: 'Sony E', coverage: 'Full Frame', focal: '24mm', aperture: 'f/5.6', filterThread: 67, notes: 'Manual focus. Shift 8 mm, tilt 8 degrees each way.' }),
+  lens({ id: 'ttartisan-ts24-rf', brand: 'TTArtisan', model: 'Tilt-Shift 24mm F5.6 ASPH (RF)', mount: 'Canon RF', coverage: 'Full Frame', focal: '24mm', aperture: 'f/5.6', filterThread: 67, notes: 'Manual focus. Shift 8 mm, tilt 8 degrees each way.' }),
+  lens({ id: 'ttartisan-ts24-l', brand: 'TTArtisan', model: 'Tilt-Shift 24mm F5.6 ASPH (L)', mount: 'L-Mount', coverage: 'Full Frame', focal: '24mm', aperture: 'f/5.6', filterThread: 67, notes: 'Manual focus. Shift 8 mm, tilt 8 degrees each way.' }),
+  lens({ id: 'ttartisan-ts24-g', brand: 'TTArtisan', model: 'Tilt-Shift 24mm F5.6 ASPH (G)', mount: 'Fujifilm G', coverage: 'Medium Format', focal: '24mm', aperture: 'f/5.6', filterThread: 67, notes: 'Manual focus. Shift and rotation only, no tilt.' }),
+  lens({ id: 'sgimage-55f2-g', brand: 'SG-image', model: 'Horizon AF 55mm F2 (G)', mount: 'Fujifilm G', coverage: 'Medium Format', focal: '55mm', aperture: 'f/2', filterThread: 58, weight: 393 }),
 ];
 
 // Adapter AF support levels:
@@ -267,6 +291,7 @@ export const ACCESSORIES = [
   acc({ id: 'bat-pholsy-enel15', category: 'Battery', brand: 'Pholsy', model: 'EN-EL15 replacement battery (2-pack)', batteryModel: 'EN-EL15', weight: 75 }),
   acc({ id: 'bat-enel18d', category: 'Battery', brand: 'Nikon', model: 'EN-EL18d', batteryModel: 'EN-EL18d', weight: 160 }),
   acc({ id: 'bat-npw235', category: 'Battery', brand: 'Fujifilm', model: 'NP-W235', batteryModel: 'NP-W235', weight: 77 }),
+  acc({ id: 'bat-npw255', category: 'Battery', brand: 'Fujifilm', model: 'NP-W255', batteryModel: 'NP-W255', alsoFits: ['NP-W235'] }),
   acc({ id: 'bat-npf570', category: 'Battery', brand: 'Sony', model: 'NP-F570 (L-series)', batteryModel: 'NP-F570', weight: 120 }),
   // Memory cards
   acc({ id: 'card-cfa', category: 'Memory card', brand: 'Sony', model: 'CFexpress Type A TOUGH 160GB', cardType: 'CFexpress A' }),
